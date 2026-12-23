@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Банк мероприятий</title>
+<meta name="claude:search" content="Сайт-сборник готовых мероприятий для детского объединения: каталог игр, праздников и коллективных дел с фильтрами. В режиме проведения экран подсказывает ведущему, что говорить и что делать, и ведёт таймер. Есть игротека (викторина, крокодил, колесо вопросов, мелодия), план занятия и форма для своих идей. Тёмно-синий, кремовый и оранжевый, яркие карточки рубрик. Методическая копилка педагога, activity bank.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Готовые мероприятия для детского объединения: сценарии, игры и план занятия.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect x='9' y='3' width='19' height='24' rx='5' fill='%232d6bc0' transform='rotate(12 18 15)'/%3E%3Crect x='6' y='7' width='19' height='24' rx='5' fill='%23f2994a' transform='rotate(-7 15 19)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#home"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="9" y="3" width="19" height="24" rx="5" fill="#5b93e0" transform="rotate(12 18 15)"/><rect x="6" y="7" width="19" height="24" rx="5" fill="#f2994a" transform="rotate(-7 15 19)"/></svg>Банк мероприятий</a>
+  <button class="icon" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav id="nav" aria-label="Разделы"><a href="#katalog">Каталог</a><a href="#igry">Игротека</a><a href="#plan">План занятия <span id="planN" hidden></span></a><a href="#dobavit">Добавить</a><a href="#o-proekte">О проекте</a></nav>
+</div></header>
+
+<main>
+<!-- ГЛАВНАЯ -->
+<div class="view" id="v-home">
+  <section class="navy hero"><div class="wrap">
+    <div><h1>Откройте сценарий и проводите</h1>
+      <p class="sub">35 готовых мероприятий для детского объединения. В каждом расписано по минутам, что говорить, что делать и как быть, если что-то пошло не так.</p>
+      <div class="row"><a class="btn" href="#katalog">Выбрать и провести</a><a class="btn line" href="#igry">Поиграть сейчас</a></div></div>
+    <div><div class="deck" id="deck"></div><p class="deckbtn"><button class="btn line" id="deal">Другая карточка</button></p></div>
+  </div></section>
+  <section class="pick"><form class="wrap" id="pick">
+    <h2>Что провести сегодня?</h2>
+    <label>Возраст<select id="p-age"></select></label><label>Время<select id="p-time"></select></label><label>Сколько ребят<select id="p-people"></select></label>
+    <button class="btn">Подобрать</button></form></section>
+  <section class="band"><div class="wrap"><h2>Рубрики банка</h2><div class="rubs" id="rubs"></div></div></section>
+  <section class="band navy"><div class="wrap"><h2>Открыл, выбрал, провёл</h2>
+    <ol class="steps">
+      <li><span class="num">1</span><h3>Открыть</h3><p>По ссылке или QR-коду с телефона или компьютера</p></li>
+      <li><span class="num">2</span><h3>Выбрать рубрику</h3><p>Знакомство, праздник, творчество и другие</p></li>
+      <li><span class="num">3</span><h3>Найти нужное</h3><p>Фильтр по возрасту, времени и числу детей</p></li>
+      <li><span class="num">4</span><h3>Провести</h3><p>Читать слова ведущего с экрана, следить за таймером, а потом обсудить с ребятами</p></li>
+    </ol></div></section>
+</div>
+
+<!-- КАТАЛОГ -->
+<div class="view band" id="v-katalog" hidden><div class="wrap">
+  <h1>Каталог</h1>
+  <div class="filters">
+    <div class="sel"><label>Поиск<input id="f-q" type="search" placeholder="Например, праздник или мяч" autocomplete="off"></label>
+      <label>Возраст<select id="f-age"></select></label><label>Время<select id="f-time"></select></label><label>Сколько ребят<select id="f-people"></select></label></div>
+    <div class="scroll" id="f-cat" role="group" aria-label="Рубрика"></div>
+  </div>
+  <div class="row" style="justify-content:space-between"><p class="count" id="count" aria-live="polite"></p><button class="chip" id="f-reset" hidden style="margin-bottom:16px">Сбросить фильтры</button></div>
+  <div class="grid" id="list"></div>
+</div></div>
+
+<!-- МЕРОПРИЯТИЕ -->
+<div class="view" id="v-event" hidden></div>
+
+<!-- ИГРОТЕКА -->
+<div class="view band navy" id="v-igry" hidden><div class="wrap">
+  <h1>Игротека</h1><p class="sub">Игры и помощники для ведущего. Откройте на телефоне, ноутбуке или проекторе и начинайте.</p>
+  <div class="games" id="games"></div></div></div>
+<div class="view band navy" id="v-game" hidden><div class="wrap"></div></div>
+
+<!-- ПЛАН -->
+<div class="view band" id="v-plan" hidden><div class="wrap">
+  <h1>План занятия</h1><p class="sub">Соберите несколько мероприятий подряд. Сайт сам посчитает, во сколько начнётся каждое.</p>
+  <div class="plan"><div id="plist"></div>
+    <div class="panel">
+      <div><div class="total" id="ptotal"></div><span id="pend"></span></div>
+      <label>Начало занятия<input type="time" id="p-start" value="15:00"></label>
+      <div class="row noprint"><button class="btn" id="p-run">Провести занятие</button><button class="btn line" id="p-copy">Скопировать план</button><button class="btn line" id="p-print">Распечатать</button><button class="btn line" id="p-clear">Очистить</button></div>
+      <hr style="width:100%;border:0;border-top:2px solid var(--line);margin:4px 0" class="noprint">
+      <form id="auto" class="noprint" style="display:grid;gap:14px"><h3>Собрать за меня</h3>
+        <label>Возраст<select id="a-age"></select></label>
+        <label>Длительность<select id="a-time"><option value="60">1 час</option><option value="90">1,5 часа</option><option value="120">2 часа</option></select></label>
+        <button class="btn">Собрать план</button></form>
+    </div></div>
+</div></div>
+
+<!-- ДОБАВИТЬ -->
+<div class="view band" id="v-dobavit" hidden><div class="wrap" style="max-width:920px">
+  <h1>Добавить мероприятие</h1><p class="sub">Банк пополняют педагоги и сами дети. Карточка сохранится в этом браузере и появится в каталоге. Чтобы поделиться ею, скопируйте текст со страницы мероприятия.</p>
+  <form class="form" id="addf" novalidate>
+    <label class="h">Название<input id="n-title" maxlength="80"></label>
+    <label class="h">Рубрика<select id="n-cat"></select></label>
+    <label class="q">Возраст от<input id="n-a1" type="number" min="5" max="18" value="10" inputmode="numeric"></label><label class="q">до<input id="n-a2" type="number" min="5" max="18" value="14" inputmode="numeric"></label>
+    <label class="q">Ребят от<input id="n-p1" type="number" min="1" max="200" value="8" inputmode="numeric"></label><label class="q">до<input id="n-p2" type="number" min="1" max="200" value="25" inputmode="numeric"></label>
+    <label>Цель<input id="n-goal" maxlength="200"></label>
+    <label>Реквизит, через запятую<input id="n-props" maxlength="300" placeholder="Мяч, листочки, ручки"></label>
+    <fieldset><legend>Сценарий: минуты, название этапа, что говорить и делать</legend><p class="sub" style="margin:0 0 14px;font-size:15px">Каждую мысль пишите с новой строки. Строка, которая начинается со знака &gt; и пробела, станет словами ведущего. Со знака ? и пробела — советом на случай трудностей.</p><div id="stps"></div><button type="button" class="chip" id="stpadd">Добавить этап</button></fieldset>
+    <label>Вопросы для рефлексии, каждый с новой строки<textarea id="n-ref"></textarea></label>
+    <label>Ссылка на материалы, если есть<input id="n-url" type="url" placeholder="https://"></label>
+    <p class="err" id="n-err" role="alert" hidden></p>
+    <div class="row"><button class="btn">Сохранить мероприятие</button></div>
+  </form>
+</div></div>
+
+<!-- О ПРОЕКТЕ -->
+<div class="view" id="v-o-proekte" hidden>
+  <section class="band"><div class="wrap"><h1>О проекте</h1><p class="sub" style="font-size:20px">Банк мероприятий — методический продукт: онлайн-сборник готовых мероприятий, который всегда под рукой. Как кулинарная книга: выбираешь «блюдо», смотришь «рецепт» и готовишь. Только вместо блюд игры, праздники и коллективные дела.</p>
+    <h2 style="margin-top:56px">С чем сталкивается педагог</h2>
+    <div class="three" id="problem"></div></div></section>
+  <section class="band navy"><div class="wrap"><h2>Почему это удобно</h2><div class="three" id="plus"></div></div></section>
+  <section class="band"><div class="wrap"><h2>Что получит каждый</h2>
+    <div class="three"><div><h3 style="color:var(--link)">Педагог</h3><ul><li>Меньше времени на подготовку</li><li>Всегда есть запасной план</li><li>Делится опытом с коллегами</li></ul></div>
+    <div><h3 style="color:var(--rust)">Дети</h3><ul><li>Разнообразные и интересные дела</li><li>Учатся сами организовывать мероприятия</li><li>Развивают лидерские качества</li></ul></div>
+    <div><h3 style="color:light-dark(#2a7f47,#7fcf98)">Объединение</h3><ul><li>Копит свои традиции</li><li>Новички быстро включаются в работу</li><li>Опыт не теряется при смене педагога</li></ul></div></div></div></section>
+  <section class="band" style="background:var(--soft)"><div class="wrap qr"><div><h2>QR-код для кабинета</h2><p class="sub">Вставьте адрес сайта и повесьте код на стену: ребята наведут камеру, и банк откроется. Скачивать ничего не нужно.</p>
+    <label style="margin-top:20px;max-width:520px">Адрес сайта<input id="qr-url" type="url" placeholder="https://" autocomplete="off"></label></div><div id="qrbox"></div></div></section>
+  <section class="band navy"><div class="wrap"><h2>Что дальше</h2><div class="three"><div><h3>Наполнить</h3><p>Первые 35 мероприятий собраны. Теперь банк пополняют педагоги и дети.</p></div><div><h3>Апробировать</h3><p>Проверить на практике с живым объединением.</p></div><div><h3>Защитить</h3><p>Показать готовый продукт на защите в декабре.</p></div></div></div></section>
+</div>
+</main>
+
+<footer><div class="wrap"><b>Банк мероприятий</b><span id="author" hidden></span><span>Без установки программ и регистрации</span></div></footer>
+<dialog id="run" aria-label="Проведение мероприятия"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="js/data.js"></script>
+<script src="js/scripts.js"></script>
+<script src="js/qrcode.js"></script>
+<script src="js/games.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
